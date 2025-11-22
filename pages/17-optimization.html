@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>性能优化 - CSS学习平台</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/topic.css">
+</head>
+<body class="topic-page">
+    <nav class="nav-bar">
+        <div class="nav-content">
+            <a href="../index.html" class="nav-home">← 返回首页</a>
+            <h1 class="nav-title">17. 性能优化与最佳实践</h1>
+        </div>
+    </nav>
+    <div class="topic-container">
+        <aside class="doc-panel">
+            <h1>性能优化与最佳实践</h1>
+            <h2>选择器优化</h2>
+            <ul>
+                <li>✅ 避免过度嵌套（3层以内）</li>
+                <li>✅ 使用类选择器而非标签选择器</li>
+                <li>❌ 避免通用选择器 *</li>
+            </ul>
+            <h2>关键CSS</h2>
+            <p>将首屏CSS内联到HTML中</p>
+            <h2>减少重排重绘</h2>
+            <pre><code>/* 推荐 */
+transform: translateX(100px);
+
+/* 避免 */
+left: 100px;</code></pre>
+            <h2>最佳实践</h2>
+            <ul>
+                <li>CSS压缩和合并</li>
+                <li>使用CSS Sprites</li>
+                <li>启用Gzip压缩</li>
+                <li>延迟加载非关键CSS</li>
+            </ul>
+            <div class="mdn-links">
+                <h3>📚 MDN 参考</h3>
+                <a href="https://developer.mozilla.org/zh-CN/docs/Learn/Performance/CSS" target="_blank">CSS 性能</a>
+            </div>
+        </aside>
+        <main class="demo-panel">
+            <section class="demo-section">
+                <h2>🎯 性能优化示例</h2>
+                
+                <!-- 重排重绘对比 -->
+                <div class="demo-card">
+                    <h3>⚡ 重排重绘对比</h3>
+                    <div class="controls">
+                        <button onclick="animateWithLayout()">❌ 使用left属性（引发重排）</button>
+                        <button onclick="animateWithTransform()">✅ 使用transform（GPU加速）</button>
+                    </div>
+                    <div class="demo-result" style="position: relative; height: 150px; background: #f9fafb; border-radius: 8px;">
+                        <div id="box1" style="position: absolute; top: 50px; left: 0; width: 80px; height: 80px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 8px; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold;">Layout</div>
+                        <div id="box2" style="position: absolute; top: 50px; right: 0; width: 80px; height: 80px; background: linear-gradient(135deg, #f093fb, #f5576c); border-radius: 8px; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold;">Transform</div>
+                    </div>
+                    <div class="code-display">
+                        <pre><code>/* 不推荐 - 引发重排 */
+.box {
+    left: 0;
+    transition: left 1s;
+}
+.box.moved { left: 300px; }
+
+/* 推荐 - GPU加速 */
+.box {
+    transform: translateX(0);
+    transition: transform 1s;
+}
+.box.moved { transform: translateX(300px); }</code></pre>
+                    </div>
+                </div>
+
+                <!-- 选择器效率 -->
+                <div class="demo-card">
+                    <h3>🎯 选择器效率对比</h3>
+                    <div class="demo-result">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="background: #f3f4f6; text-align: left;">
+                                    <th style="padding: 12px; border-bottom: 2px solid #e5e7eb;">选择器类型</th>
+                                    <th style="padding: 12px; border-bottom: 2px solid #e5e7eb;">效率</th>
+                                    <th style="padding: 12px; border-bottom: 2px solid #e5e7eb;">说明</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid #e5e7eb;">
+                                    <td style="padding: 12px;"><code>.class</code></td>
+                                    <td style="padding: 12px; color: #10b981; font-weight: bold;">✅ 高</td>
+                                    <td style="padding: 12px;">最推荐</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #e5e7eb;">
+                                    <td style="padding: 12px;"><code>#id</code></td>
+                                    <td style="padding: 12px; color: #10b981; font-weight: bold;">✅ 高</td>
+                                    <td style="padding: 12px;">唯一元素</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #e5e7eb;">
+                                    <td style="padding: 12px;"><code>div p</code></td>
+                                    <td style="padding: 12px; color: #f59e0b; font-weight: bold;">⚠️ 中</td>
+                                    <td style="padding: 12px;">避免过度嵌套</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #e5e7eb;">
+                                    <td style="padding: 12px;"><code>*</code></td>
+                                    <td style="padding: 12px; color: #ef4444; font-weight: bold;">❌ 低</td>
+                                    <td style="padding: 12px;">尽量避免</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 12px;"><code>div > p > span</code></td>
+                                    <td style="padding: 12px; color: #ef4444; font-weight: bold;">❌ 低</td>
+                                    <td style="padding: 12px;">嵌套过深</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 动画性能 -->
+                <div class="demo-card">
+                    <h3>🎬 CSS动画性能对比</h3>
+                    <div class="controls">
+                        <button onclick="startAnimation('opacity')">✅ Opacity动画</button>
+                        <button onclick="startAnimation('transform')">✅ Transform动画</button>
+                        <button onclick="startAnimation('width')">❌ Width动画</button>
+                    </div>
+                    <div class="demo-result">
+                        <div style="display: flex; gap: 20px; justify-content: space-around;">
+                            <div id="animBox1" style="width: 100px; height: 100px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">Opacity</div>
+                            <div id="animBox2" style="width: 100px; height: 100px; background: linear-gradient(135deg, #f093fb, #f5576c); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">Transform</div>
+                            <div id="animBox3" style="width: 100px; height: 100px; background: linear-gradient(135deg, #4facfe, #00f2fe); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">Width</div>
+                        </div>
+                        <div style="margin-top: 20px; padding: 15px; background: #f0f9ff; border-left: 4px solid #3b82f6; border-radius: 4px;">
+                            💡 <strong>提示：</strong>opacity和transform仅触发合成，性能最佳；width/height会引发重排，影响性能
+                        </div>
+                    </div>
+                </div>
+
+                <!-- will-change优化 -->
+                <div class="demo-card">
+                    <h3>🚀 will-change优化</h3>
+                    <div class="controls">
+                        <button onclick="toggleWillChange()">切换will-change</button>
+                    </div>
+                    <div class="demo-result">
+                        <div id="willChangeDemo" style="width: 200px; height: 200px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 12px; margin: 0 auto; display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; font-weight: bold; transition: transform 0.3s;">
+                            悬停我
+                        </div>
+                        <p id="willChangeStatus" style="text-align: center; margin-top: 15px; font-weight: bold;">will-change: 未启用</p>
+                    </div>
+                    <div class="code-display">
+                        <pre><code>/* 提前告诉浏览器优化 */
+.optimized {
+    will-change: transform;
+    transition: transform 0.3s;
+}
+
+.optimized:hover {
+    transform: scale(1.1) rotate(5deg);
+}</code></pre>
+                    </div>
+                </div>
+
+                <!-- 性能建议 -->
+                <div class="demo-card">
+                    <h3>📊 性能优化清单</h3>
+                    <div class="demo-result">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+                            <div style="padding: 20px; background: #d1fae5; border-radius: 8px;">
+                                <div style="font-size: 24px; margin-bottom: 10px;">✅</div>
+                                <strong>优化选择器</strong>
+                                <p style="margin: 5px 0 0; font-size: 14px;">使用类选择器，避免通用选择器</p>
+                            </div>
+                            <div style="padding: 20px; background: #dbeafe; border-radius: 8px;">
+                                <div style="font-size: 24px; margin-bottom: 10px;">🚀</div>
+                                <strong>使用Transform</strong>
+                                <p style="margin: 5px 0 0; font-size: 14px;">代替left/top实现动画</p>
+                            </div>
+                            <div style="padding: 20px; background: #fef3c7; border-radius: 8px;">
+                                <div style="font-size: 24px; margin-bottom: 10px;">💾</div>
+                                <strong>CSS压缩</strong>
+                                <p style="margin: 5px 0 0; font-size: 14px;">生产环境压缩CSS文件</p>
+                            </div>
+                            <div style="padding: 20px; background: #fce7f3; border-radius: 8px;">
+                                <div style="font-size: 24px; margin-bottom: 10px;">♻️</div>
+                                <strong>避免重排</strong>
+                                <p style="margin: 5px 0 0; font-size: 14px;">分离读写操作，批量更新</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <style>
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        
+        #willChangeDemo:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+    </style>
+
+    <script>
+        let willChangeEnabled = false;
+        
+        // 重排重绘对比
+        function animateWithLayout() {
+            const box = document.getElementById('box1');
+            box.style.transition = 'left 1s';
+            box.style.left = box.style.left === '0px' || box.style.left === '' ? '300px' : '0';
+        }
+        
+        function animateWithTransform() {
+            const box = document.getElementById('box2');
+            box.style.transition = 'transform 1s';
+            const isTransformed = box.style.transform && box.style.transform !== 'none';
+            box.style.transform = isTransformed ? 'translateX(0)' : 'translateX(-300px)';
+        }
+        
+        // 动画性能对比
+        function startAnimation(type) {
+            const boxes = {
+                opacity: document.getElementById('animBox1'),
+                transform: document.getElementById('animBox2'),
+                width: document.getElementById('animBox3')
+            };
+            
+            Object.values(boxes).forEach(box => {
+                box.style.animation = 'none';
+                box.style.transition = 'none';
+                box.style.transform = 'none';
+                box.style.width = '100px';
+            });
+            
+            setTimeout(() => {
+                if (type === 'opacity') {
+                    boxes.opacity.style.animation = 'pulse 1s infinite';
+                } else if (type === 'transform') {
+                    boxes.transform.style.transition = 'transform 1s infinite';
+                    boxes.transform.style.animation = 'pulse 1s infinite';
+                } else if (type === 'width') {
+                    boxes.width.style.transition = 'width 1s';
+                    boxes.width.style.width = '150px';
+                    setTimeout(() => { boxes.width.style.width = '100px'; }, 1000);
+                }
+            }, 10);
+        }
+        
+        // will-change切换
+        function toggleWillChange() {
+            const demo = document.getElementById('willChangeDemo');
+            const status = document.getElementById('willChangeStatus');
+            
+            willChangeEnabled = !willChangeEnabled;
+            
+            if (willChangeEnabled) {
+                demo.style.willChange = 'transform';
+                status.textContent = 'will-change: ✅ 已启用';
+                status.style.color = '#10b981';
+            } else {
+                demo.style.willChange = 'auto';
+                status.textContent = 'will-change: ❌ 未启用';
+                status.style.color = '#6b7280';
+            }
+        }
+    </script>
+</body>
+</html>

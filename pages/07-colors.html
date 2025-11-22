@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>颜色与透明度 - CSS学习平台</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/topic.css">
+</head>
+<body class="topic-page">
+    <nav class="nav-bar">
+        <div class="nav-content">
+            <a href="../index.html" class="nav-home">← 返回首页</a>
+            <h1 class="nav-title">07. 颜色与透明度</h1>
+        </div>
+    </nav>
+    <div class="topic-container">
+        <aside class="doc-panel">
+            <h1>颜色与透明度</h1>
+            <h2>颜色表示法</h2>
+            <ul>
+                <li><strong>命名颜色：</strong><code>red, blue, green</code></li>
+                <li><strong>十六进制：</strong><code>#FF0000, #F00</code></li>
+                <li><strong>RGB：</strong><code>rgb(255, 0, 0)</code></li>
+                <li><strong>RGBA：</strong><code>rgba(255, 0, 0, 0.5)</code></li>
+                <li><strong>HSL：</strong><code>hsl(0, 100%, 50%)</code></li>
+                <li><strong>HSLA：</strong><code>hsla(0, 100%, 50%, 0.5)</code></li>
+            </ul>
+            <h2>透明度</h2>
+            <pre><code>opacity: 0.5; /* 整体透明度 */
+background-color: rgba(255, 0, 0, 0.5); /* 背景透明 */</code></pre>
+            <div class="mdn-links">
+                <h3>📚 MDN 参考</h3>
+                <a href="https://developer.mozilla.org/zh-CN/docs/Web/CSS/color_value" target="_blank">颜色</a>
+                <a href="https://developer.mozilla.org/zh-CN/docs/Web/CSS/opacity" target="_blank">opacity</a>
+            </div>
+        </aside>
+        <main class="demo-panel">
+            <section class="demo-section">
+                <h2>🎯 示例1：RGB 颜色控制器</h2>
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="redValue">Red (R): <span id="redVal" class="value-display">59</span></label>
+                        <input type="range" id="redValue" min="0" max="255" value="59">
+                    </div>
+                    <div class="control-group">
+                        <label for="greenValue">Green (G): <span id="greenVal" class="value-display">130</span></label>
+                        <input type="range" id="greenValue" min="0" max="255" value="130">
+                    </div>
+                    <div class="control-group">
+                        <label for="blueValue">Blue (B): <span id="blueVal" class="value-display">246</span></label>
+                        <input type="range" id="blueValue" min="0" max="255" value="246">
+                    </div>
+                    <div class="control-group">
+                        <label for="alphaValue">Alpha (A): <span id="alphaVal" class="value-display">1</span></label>
+                        <input type="range" id="alphaValue" min="0" max="100" value="100">
+                    </div>
+                </div>
+                <div class="interactive-demo">
+                    <div id="rgbBox" style="background: rgb(59, 130, 246); color: white; padding: 40px; text-align: center; border-radius: 12px; font-size: 1.5rem; font-weight: bold;">
+                        RGB 颜色
+                    </div>
+                </div>
+                <div class="code-display">
+                    <pre id="rgbCode">background: rgba(59, 130, 246, 1);
+/* HEX: #3b82f6 */</pre>
+                </div>
+            </section>
+
+            <section class="demo-section">
+                <h2>🎯 示例2：HSL 颜色控制器</h2>
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="hueValue">Hue (色相): <span id="hueVal" class="value-display">217°</span></label>
+                        <input type="range" id="hueValue" min="0" max="360" value="217">
+                    </div>
+                    <div class="control-group">
+                        <label for="saturationValue">Saturation (饱和度): <span id="saturationVal" class="value-display">91%</span></label>
+                        <input type="range" id="saturationValue" min="0" max="100" value="91">
+                    </div>
+                    <div class="control-group">
+                        <label for="lightnessValue">Lightness (亮度): <span id="lightnessVal" class="value-display">60%</span></label>
+                        <input type="range" id="lightnessValue" min="0" max="100" value="60">
+                    </div>
+                </div>
+                <div class="interactive-demo">
+                    <div id="hslBox" style="background: hsl(217, 91%, 60%); color: white; padding: 40px; text-align: center; border-radius: 12px; font-size: 1.5rem; font-weight: bold;">
+                        HSL 颜色
+                    </div>
+                </div>
+                <div class="code-display">
+                    <pre id="hslCode">background: hsl(217, 91%, 60%);</pre>
+                </div>
+            </section>
+
+            <section class="demo-section">
+                <h2>🎯 示例3：透明度对比</h2>
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="opacityValue">opacity: <span id="opacityValueDisplay" class="value-display">1</span></label>
+                        <input type="range" id="opacityValue" min="0" max="100" value="100">
+                    </div>
+                </div>
+                <div class="interactive-demo" style="background: url('data:image/svg+xml;utf8,<svg width=\"20\" height=\"20\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"10\" height=\"10\" fill=\"%23ddd\"/><rect x=\"10\" y=\"10\" width=\"10\" height=\"10\" fill=\"%23ddd\"/></svg>'); padding: 20px;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div style="text-align: center;">
+                            <p style="margin-bottom: 10px; font-weight: bold;">使用 opacity</p>
+                            <div id="opacityBox" style="background: #3b82f6; color: white; padding: 30px; border-radius: 8px;">
+                                整个元素透明
+                            </div>
+                        </div>
+                        <div style="text-align: center;">
+                            <p style="margin-bottom: 10px; font-weight: bold;">使用 rgba</p>
+                            <div id="rgbaBox" style="background: rgba(59, 130, 246, 1); color: white; padding: 30px; border-radius: 8px;">
+                                只有背景透明
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="code-display">
+                    <pre id="opacityCode">/* opacity - 整个元素透明 */
+.box1 { opacity: 1; }
+
+/* rgba - 只有背景透明 */
+.box2 { background: rgba(59, 130, 246, 1); }</pre>
+                </div>
+            </section>
+
+            <section class="demo-section">
+                <h2>🎯 示例4：颜色表示法对比</h2>
+                <div class="interactive-demo">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px;">
+                        <div style="text-align: center;">
+                            <div style="background: red; color: white; padding: 20px; border-radius: 8px; margin-bottom: 8px;">Red</div>
+                            <code style="font-size: 0.9rem;">命名颜色<br>red</code>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="background: #ff0000; color: white; padding: 20px; border-radius: 8px; margin-bottom: 8px;">Red</div>
+                            <code style="font-size: 0.9rem;">HEX<br>#FF0000</code>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="background: #f00; color: white; padding: 20px; border-radius: 8px; margin-bottom: 8px;">Red</div>
+                            <code style="font-size: 0.9rem;">HEX简写<br>#F00</code>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="background: rgb(255, 0, 0); color: white; padding: 20px; border-radius: 8px; margin-bottom: 8px;">Red</div>
+                            <code style="font-size: 0.9rem;">RGB<br>rgb(255,0,0)</code>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="background: rgba(255, 0, 0, 0.5); color: white; padding: 20px; border-radius: 8px; margin-bottom: 8px;">Red 50%</div>
+                            <code style="font-size: 0.9rem;">RGBA<br>rgba(255,0,0,0.5)</code>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="background: hsl(0, 100%, 50%); color: white; padding: 20px; border-radius: 8px; margin-bottom: 8px;">Red</div>
+                            <code style="font-size: 0.9rem;">HSL<br>hsl(0,100%,50%)</code>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // 示例1：RGB颜色
+        const redValue = document.getElementById('redValue');
+        const greenValue = document.getElementById('greenValue');
+        const blueValue = document.getElementById('blueValue');
+        const alphaValue = document.getElementById('alphaValue');
+        const rgbBox = document.getElementById('rgbBox');
+        const rgbCode = document.getElementById('rgbCode');
+        const redVal = document.getElementById('redVal');
+        const greenVal = document.getElementById('greenVal');
+        const blueVal = document.getElementById('blueVal');
+        const alphaVal = document.getElementById('alphaVal');
+
+        function updateRGB() {
+            const r = Number.parseInt(redValue.value);
+            const g = Number.parseInt(greenValue.value);
+            const b = Number.parseInt(blueValue.value);
+            const a = (Number.parseInt(alphaValue.value) / 100).toFixed(2);
+            
+            rgbBox.style.background = `rgba(${r}, ${g}, ${b}, ${a})`;
+            
+            redVal.textContent = r;
+            greenVal.textContent = g;
+            blueVal.textContent = b;
+            alphaVal.textContent = a;
+            
+            const hex = '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('');
+            rgbCode.textContent = `background: rgba(${r}, ${g}, ${b}, ${a});\n/* HEX: ${hex} */`;
+        }
+
+        redValue.addEventListener('input', updateRGB);
+        greenValue.addEventListener('input', updateRGB);
+        blueValue.addEventListener('input', updateRGB);
+        alphaValue.addEventListener('input', updateRGB);
+
+        // 示例2：HSL颜色
+        const hueValue = document.getElementById('hueValue');
+        const saturationValue = document.getElementById('saturationValue');
+        const lightnessValue = document.getElementById('lightnessValue');
+        const hslBox = document.getElementById('hslBox');
+        const hslCode = document.getElementById('hslCode');
+        const hueVal = document.getElementById('hueVal');
+        const saturationVal = document.getElementById('saturationVal');
+        const lightnessVal = document.getElementById('lightnessVal');
+
+        function updateHSL() {
+            const h = hueValue.value;
+            const s = saturationValue.value;
+            const l = lightnessValue.value;
+            
+            hslBox.style.background = `hsl(${h}, ${s}%, ${l}%)`;
+            
+            hueVal.textContent = h + '°';
+            saturationVal.textContent = s + '%';
+            lightnessVal.textContent = l + '%';
+            
+            hslCode.textContent = `background: hsl(${h}, ${s}%, ${l}%);`;
+        }
+
+        hueValue.addEventListener('input', updateHSL);
+        saturationValue.addEventListener('input', updateHSL);
+        lightnessValue.addEventListener('input', updateHSL);
+
+        // 示例3：透明度
+        const opacityValueInput = document.getElementById('opacityValue');
+        const opacityBox = document.getElementById('opacityBox');
+        const rgbaBox = document.getElementById('rgbaBox');
+        const opacityCode = document.getElementById('opacityCode');
+        const opacityValueDisplay = document.getElementById('opacityValueDisplay');
+
+        function updateOpacity() {
+            const o = (Number.parseInt(opacityValueInput.value) / 100).toFixed(2);
+            
+            opacityBox.style.opacity = o;
+            rgbaBox.style.background = `rgba(59, 130, 246, ${o})`;
+            
+            opacityValueDisplay.textContent = o;
+            
+            opacityCode.textContent = `/* opacity - 整个元素透明 */\n.box1 { opacity: ${o}; }\n\n/* rgba - 只有背景透明 */\n.box2 { background: rgba(59, 130, 246, ${o}); }`;
+        }
+
+        opacityValueInput.addEventListener('input', updateOpacity);
+    </script>
+</body>
+</html>

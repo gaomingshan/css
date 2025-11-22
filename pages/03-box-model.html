@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>盒模型与布局基础 - CSS学习平台</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/topic.css">
+    <style>
+        .box-demo {
+            background: #3b82f6;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin: 20px auto;
+            border: 5px solid #1e40af;
+            width: 200px;
+        }
+        .box-visual {
+            background: #f9fafb;
+            padding: 40px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .content-box { background: #dbeafe; padding: 20px; }
+        .padding-box { background: #bfdbfe; padding: 15px; }
+        .border-box { background: #93c5fd; padding: 10px; border: 3px solid #3b82f6; }
+        .margin-box { background: #f3f4f6; padding: 5px; }
+    </style>
+</head>
+<body class="topic-page">
+    <nav class="nav-bar">
+        <div class="nav-content">
+            <a href="../index.html" class="nav-home">← 返回首页</a>
+            <h1 class="nav-title">03. 盒模型与布局基础</h1>
+        </div>
+    </nav>
+
+    <div class="topic-container">
+        <aside class="doc-panel">
+            <h1>盒模型与布局基础</h1>
+            
+            <h2>盒模型（Box Model）</h2>
+            <p>每个HTML元素都是一个矩形盒子，由以下部分组成：</p>
+            <ul>
+                <li><strong>Content（内容）：</strong>实际内容区域</li>
+                <li><strong>Padding（内边距）：</strong>内容与边框之间</li>
+                <li><strong>Border（边框）：</strong>围绕内边距的边框</li>
+                <li><strong>Margin（外边距）：</strong>边框外的空白区域</li>
+            </ul>
+
+            <h2>box-sizing 属性</h2>
+            <pre><code>/* 标准盒模型 */
+box-sizing: content-box;
+/* width = content */
+
+/* IE盒模型（推荐） */
+box-sizing: border-box;
+/* width = content + padding + border */</code></pre>
+
+            <h2>display 属性</h2>
+            <ul>
+                <li><code>block</code> - 块级元素</li>
+                <li><code>inline</code> - 行内元素</li>
+                <li><code>inline-block</code> - 行内块</li>
+                <li><code>none</code> - 隐藏元素</li>
+                <li><code>flex</code> - 弹性布局</li>
+                <li><code>grid</code> - 网格布局</li>
+            </ul>
+
+            <div class="mdn-links">
+                <h3>📚 MDN 参考</h3>
+                <a href="https://developer.mozilla.org/zh-CN/docs/Web/CSS/CSS_Box_Model" target="_blank">盒模型</a>
+                <a href="https://developer.mozilla.org/zh-CN/docs/Web/CSS/box-sizing" target="_blank">box-sizing</a>
+                <a href="https://developer.mozilla.org/zh-CN/docs/Web/CSS/display" target="_blank">display</a>
+            </div>
+        </aside>
+
+        <main class="demo-panel">
+            <section class="demo-section">
+                <h2>🎯 盒模型可视化</h2>
+                <div class="box-visual">
+                    <div class="margin-box">
+                        Margin
+                        <div class="border-box">
+                            Border
+                            <div class="padding-box">
+                                Padding
+                                <div class="content-box">
+                                    Content
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="demo-section">
+                <h2>🎯 交互式盒模型</h2>
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="boxPadding">Padding: <span id="paddingVal" class="value-display">20px</span></label>
+                        <input type="range" id="boxPadding" min="0" max="50" value="20">
+                    </div>
+                    <div class="control-group">
+                        <label for="boxBorder">Border: <span id="borderVal" class="value-display">5px</span></label>
+                        <input type="range" id="boxBorder" min="0" max="20" value="5">
+                    </div>
+                    <div class="control-group">
+                        <label for="boxMargin">Margin: <span id="marginVal" class="value-display">20px</span></label>
+                        <input type="range" id="boxMargin" min="0" max="50" value="20">
+                    </div>
+                    <div class="control-group">
+                        <label for="boxSizing">box-sizing:</label>
+                        <select id="boxSizing">
+                            <option value="content-box">content-box</option>
+                            <option value="border-box" selected>border-box</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="interactive-demo">
+                    <div class="box-demo" id="boxDemo">盒模型</div>
+                </div>
+                <div class="code-display">
+                    <pre id="boxCode">.box {
+    padding: 20px;
+    border: 5px solid;
+    margin: 20px;
+    box-sizing: border-box;
+}</pre>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const boxPadding = document.getElementById('boxPadding');
+        const boxBorder = document.getElementById('boxBorder');
+        const boxMargin = document.getElementById('boxMargin');
+        const boxSizing = document.getElementById('boxSizing');
+        const boxDemo = document.getElementById('boxDemo');
+        const boxCode = document.getElementById('boxCode');
+        const paddingVal = document.getElementById('paddingVal');
+        const borderVal = document.getElementById('borderVal');
+        const marginVal = document.getElementById('marginVal');
+
+        function updateBox() {
+            const p = boxPadding.value + 'px';
+            const b = boxBorder.value + 'px';
+            const m = boxMargin.value + 'px';
+            const sizing = boxSizing.value;
+
+            boxDemo.style.padding = p;
+            boxDemo.style.borderWidth = b;
+            boxDemo.style.margin = m;
+            boxDemo.style.boxSizing = sizing;
+
+            paddingVal.textContent = p;
+            borderVal.textContent = b;
+            marginVal.textContent = m;
+
+            boxCode.textContent = `.box {
+    padding: ${p};
+    border: ${b} solid;
+    margin: ${m};
+    box-sizing: ${sizing};
+}`;
+        }
+
+        boxPadding.addEventListener('input', updateBox);
+        boxBorder.addEventListener('input', updateBox);
+        boxMargin.addEventListener('input', updateBox);
+        boxSizing.addEventListener('change', updateBox);
+        updateBox();
+    </script>
+</body>
+</html>

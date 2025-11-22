@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS 架构 - CSS学习平台</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/topic.css">
+</head>
+<body class="topic-page">
+    <nav class="nav-bar">
+        <div class="nav-content">
+            <a href="../index.html" class="nav-home">← 返回首页</a>
+            <h1 class="nav-title">14. CSS 架构与工程化</h1>
+        </div>
+    </nav>
+    <div class="topic-container">
+        <aside class="doc-panel">
+            <h1>CSS 架构与工程化</h1>
+            <h2>BEM 方法论</h2>
+            <p>Block Element Modifier - 块、元素、修饰符</p>
+            <pre><code>/* Block */
+.card { }
+
+/* Element */
+.card__title { }
+.card__content { }
+
+/* Modifier */
+.card--featured { }
+.card__title--large { }</code></pre>
+            <h2>OOCSS</h2>
+            <p>Object-Oriented CSS - 面向对象的CSS</p>
+            <ul>
+                <li>分离结构和皮肤</li>
+                <li>分离容器和内容</li>
+            </ul>
+            <h2>SMACSS</h2>
+            <p>Scalable and Modular Architecture for CSS</p>
+            <ul>
+                <li>Base - 基础样式</li>
+                <li>Layout - 布局</li>
+                <li>Module - 模块</li>
+                <li>State - 状态</li>
+                <li>Theme - 主题</li>
+            </ul>
+            <h2>Atomic CSS</h2>
+            <p>原子化CSS，每个类只做一件事</p>
+            <pre><code>.mt-10 { margin-top: 10px; }
+.text-center { text-align: center; }
+.flex { display: flex; }</code></pre>
+            <h2>CSS-in-JS</h2>
+            <p>在JavaScript中编写CSS，如styled-components</p>
+            <div class="mdn-links">
+                <h3>📚 参考资源</h3>
+                <a href="http://getbem.com/" target="_blank">BEM</a>
+                <a href="http://smacss.com/" target="_blank">SMACSS</a>
+            </div>
+        </aside>
+        <main class="demo-panel">
+            <section class="demo-section">
+                <h2>🎯 BEM 示例</h2>
+                <div class="interactive-demo">
+                    <style>
+                        .card { background: white; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1rem; }
+                        .card__title { font-size: 1.25rem; font-weight: bold; margin-bottom: 0.5rem; }
+                        .card__content { color: #6b7280; }
+                        .card--featured { border-color: #3b82f6; background: #eff6ff; }
+                    </style>
+                    <div class="card">
+                        <h3 class="card__title">普通卡片</h3>
+                        <p class="card__content">这是使用BEM命名的卡片</p>
+                    </div>
+                    <div class="card card--featured" style="margin-top: 1rem;">
+                        <h3 class="card__title">特色卡片</h3>
+                        <p class="card__content">这是带有修饰符的卡片</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

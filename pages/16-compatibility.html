@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>浏览器兼容性 - CSS学习平台</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/topic.css">
+</head>
+<body class="topic-page">
+    <nav class="nav-bar">
+        <div class="nav-content">
+            <a href="../index.html" class="nav-home">← 返回首页</a>
+            <h1 class="nav-title">16. 浏览器兼容性与调试</h1>
+        </div>
+    </nav>
+    <div class="topic-container">
+        <aside class="doc-panel">
+            <h1>浏览器兼容性与调试</h1>
+            <h2>浏览器前缀</h2>
+            <pre><code>/* Webkit (Chrome, Safari) */
+-webkit-transform: rotate(45deg);
+
+/* Firefox */
+-moz-transform: rotate(45deg);
+
+/* IE */
+-ms-transform: rotate(45deg);
+
+/* 标准语法 */
+transform: rotate(45deg);</code></pre>
+            <h2>@supports 特性检测</h2>
+            <pre><code>@supports (display: grid) {
+    .container {
+        display: grid;
+    }
+}
+
+@supports not (display: grid) {
+    .container {
+        display: flex;
+    }
+}</code></pre>
+            <h2>CSS Reset / Normalize</h2>
+            <p>统一不同浏览器的默认样式</p>
+            <pre><code>/* 简单的 Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}</code></pre>
+            <h2>兼容性查询工具</h2>
+            <ul>
+                <li><strong>Can I Use:</strong> caniuse.com</li>
+                <li><strong>MDN Browser Compatibility:</strong> MDN文档中的兼容性表格</li>
+            </ul>
+            <h2>调试技巧</h2>
+            <ul>
+                <li>使用浏览器开发者工具（F12）</li>
+                <li>检查元素样式和计算值</li>
+                <li>使用outline调试布局</li>
+                <li>查看盒模型可视化</li>
+            </ul>
+            <div class="mdn-links">
+                <h3>📚 MDN 参考</h3>
+                <a href="https://developer.mozilla.org/zh-CN/docs/Web/CSS/@supports" target="_blank">@supports</a>
+                <a href="https://caniuse.com/" target="_blank">Can I Use</a>
+            </div>
+        </aside>
+        <main class="demo-panel">
+            <section class="demo-section">
+                <h2>🎯 兼容性检测示例</h2>
+                
+                <!-- 浏览器信息 -->
+                <div class="demo-card">
+                    <h3>🌐 当前浏览器信息</h3>
+                    <div id="browserInfo" class="demo-result"></div>
+                </div>
+
+                <!-- 特性检测 -->
+                <div class="demo-card">
+                    <h3>✅ CSS特性支持检测</h3>
+                    <div class="demo-result">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="background: #f3f4f6; text-align: left;">
+                                    <th style="padding: 12px; border-bottom: 2px solid #e5e7eb;">CSS特性</th>
+                                    <th style="padding: 12px; border-bottom: 2px solid #e5e7eb;">支持状态</th>
+                                </tr>
+                            </thead>
+                            <tbody id="featureList"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- @supports演示 -->
+                <div class="demo-card">
+                    <h3>🔍 @supports特性查询</h3>
+                    <div class="demo-result">
+                        <div class="supports-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px;"></div>
+                        <div class="supports-fallback" style="display: flex; flex-wrap: wrap; gap: 15px; margin-top: 15px;"></div>
+                    </div>
+                    <div class="code-display">
+                        <pre><code>@supports (display: grid) {
+    .container { display: grid; }
+}
+
+@supports not (display: grid) {
+    .container { display: flex; }
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // 浏览器信息检测
+        const ua = navigator.userAgent;
+        let browserName = '未知';
+        let browserVersion = '';
+        
+        if (ua.indexOf('Edg') > -1) {
+            browserName = 'Microsoft Edge';
+            browserVersion = ua.match(/Edg\/(\d+\.\d+)/)[1];
+        } else if (ua.indexOf('Chrome') > -1) {
+            browserName = 'Google Chrome';
+            browserVersion = ua.match(/Chrome\/(\d+\.\d+)/)[1];
+        } else if (ua.indexOf('Firefox') > -1) {
+            browserName = 'Mozilla Firefox';
+            browserVersion = ua.match(/Firefox\/(\d+\.\d+)/)[1];
+        } else if (ua.indexOf('Safari') > -1) {
+            browserName = 'Apple Safari';
+            browserVersion = ua.match(/Version\/(\d+\.\d+)/)?.[1] || '';
+        }
+        
+        document.getElementById('browserInfo').innerHTML = `
+            <div style="padding: 20px; background: #f9fafb; border-radius: 8px;">
+                <h4 style="margin: 0 0 15px 0;">🌐 ${browserName} ${browserVersion}</h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                    <div><strong>平台：</strong>${navigator.platform}</div>
+                    <div><strong>语言：</strong>${navigator.language}</div>
+                    <div><strong>在线：</strong>${navigator.onLine ? '✅' : '❌'}</div>
+                    <div><strong>Cookie：</strong>${navigator.cookieEnabled ? '✅' : '❌'}</div>
+                </div>
+            </div>
+        `;
+        
+        // CSS特性检测
+        const features = [
+            { name: 'CSS Grid', test: 'display: grid' },
+            { name: 'Flexbox', test: 'display: flex' },
+            { name: 'CSS Variables', test: '--custom: value' },
+            { name: 'Grid Gap', test: 'gap: 10px' },
+            { name: 'Object Fit', test: 'object-fit: cover' },
+            { name: 'Backdrop Filter', test: 'backdrop-filter: blur(10px)' },
+            { name: 'Aspect Ratio', test: 'aspect-ratio: 16/9' },
+            { name: 'Sticky Position', test: 'position: sticky' }
+        ];
+        
+        const featureList = document.getElementById('featureList');
+        features.forEach(feature => {
+            const supported = CSS.supports(feature.test);
+            featureList.innerHTML += `
+                <tr style="border-bottom: 1px solid #e5e7eb;">
+                    <td style="padding: 12px;">${feature.name}</td>
+                    <td style="padding: 12px;">
+                        ${supported ? '<span style="color: #10b981;">✅ 支持</span>' : '<span style="color: #ef4444;">❌ 不支持</span>'}
+                    </td>
+                </tr>
+            `;
+        });
+        
+        // @supports演示
+        const grid = document.querySelector('.supports-grid');
+        const fallback = document.querySelector('.supports-fallback');
+        
+        for (let i = 1; i <= 6; i++) {
+            const box = document.createElement('div');
+            box.textContent = `项目${i}`;
+            box.style.cssText = 'padding: 30px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border-radius: 8px; text-align: center; font-weight: bold;';
+            
+            if (CSS.supports('display', 'grid')) {
+                grid.appendChild(box.cloneNode(true));
+            } else {
+                fallback.appendChild(box.cloneNode(true));
+            }
+        }
+        
+        if (CSS.supports('display', 'grid')) {
+            fallback.innerHTML = '<div style="padding: 15px; background: #d1fae5; border-left: 4px solid #10b981; border-radius: 4px;">✅ 浏览器支持Grid，使用Grid布局</div>';
+        } else {
+            grid.innerHTML = '<div style="padding: 15px; background: #fef3c7; border-left: 4px solid #f59e0b; border-radius: 4px;">⚠️ 浏览器不支持Grid，使用Flexbox降级</div>';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>动画与过渡 - CSS学习平台</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/topic.css">
+</head>
+<body class="topic-page">
+    <nav class="nav-bar">
+        <div class="nav-content">
+            <a href="../index.html" class="nav-home">← 返回首页</a>
+            <h1 class="nav-title">10. 动画与过渡</h1>
+        </div>
+    </nav>
+
+    <div class="topic-container">
+        <!-- 文档面板 -->
+        <aside class="doc-panel">
+            <h1>动画与过渡</h1>
+            
+            <h2>CSS 过渡（Transition）</h2>
+            <p>过渡允许CSS属性值在一定时间内平滑地变化。</p>
+            
+            <h3>transition 属性</h3>
+            <ul>
+                <li><code>transition-property</code> - 要过渡的属性
+                    <ul>
+                        <li><code>all</code> - 所有属性</li>
+                        <li><code>none</code> - 无过渡</li>
+                        <li>具体属性名，如 <code>width</code>, <code>color</code></li>
+                    </ul>
+                </li>
+                <li><code>transition-duration</code> - 持续时间
+                    <ul>
+                        <li>时间单位：<code>s</code>（秒）或 <code>ms</code>（毫秒）</li>
+                        <li>例如：<code>0.3s</code>, <code>300ms</code></li>
+                    </ul>
+                </li>
+                <li><code>transition-timing-function</code> - 缓动函数
+                    <ul>
+                        <li><code>ease</code> - 慢-快-慢（默认）</li>
+                        <li><code>linear</code> - 匀速</li>
+                        <li><code>ease-in</code> - 慢速开始</li>
+                        <li><code>ease-out</code> - 慢速结束</li>
+                        <li><code>ease-in-out</code> - 慢速开始和结束</li>
+                        <li><code>cubic-bezier()</code> - 自定义贝塞尔曲线</li>
+                    </ul>
+                </li>
+                <li><code>transition-delay</code> - 延迟时间</li>
+            </ul>
+
+            <h3>简写语法</h3>
+            <pre><code>transition: property duration timing-function delay;
+
+/* 示例 */
+transition: all 0.3s ease 0s;
+transition: width 0.5s, height 0.5s;</code></pre>
+
+            <h2>CSS 动画（Animation）</h2>
+            <p>动画允许创建复杂的动画序列，可以自动播放和循环。</p>
+            
+            <h3>@keyframes 规则</h3>
+            <p>定义动画的关键帧：</p>
+            <pre><code>@keyframes animationName {
+    0% { /* 起始状态 */ }
+    50% { /* 中间状态 */ }
+    100% { /* 结束状态 */ }
+}
+
+/* 或使用 from/to */
+@keyframes animationName {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}</code></pre>
+
+            <h3>animation 属性</h3>
+            <ul>
+                <li><code>animation-name</code> - 动画名称</li>
+                <li><code>animation-duration</code> - 持续时间</li>
+                <li><code>animation-timing-function</code> - 缓动函数</li>
+                <li><code>animation-delay</code> - 延迟时间</li>
+                <li><code>animation-iteration-count</code> - 循环次数
+                    <ul>
+                        <li>数字：如 <code>3</code></li>
+                        <li><code>infinite</code> - 无限循环</li>
+                    </ul>
+                </li>
+                <li><code>animation-direction</code> - 播放方向
+                    <ul>
+                        <li><code>normal</code> - 正常（默认）</li>
+                        <li><code>reverse</code> - 反向</li>
+                        <li><code>alternate</code> - 交替</li>
+                        <li><code>alternate-reverse</code> - 反向交替</li>
+                    </ul>
+                </li>
+                <li><code>animation-fill-mode</code> - 填充模式
+                    <ul>
+                        <li><code>none</code> - 不保持状态</li>
+                        <li><code>forwards</code> - 保持结束状态</li>
+                        <li><code>backwards</code> - 使用开始状态</li>
+                        <li><code>both</code> - 两者都保持</li>
+                    </ul>
+                </li>
+                <li><code>animation-play-state</code> - 播放状态
+                    <ul>
+                        <li><code>running</code> - 播放</li>
+                        <li><code>paused</code> - 暂停</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h3>简写语法</h3>
+            <pre><code>animation: name duration timing-function delay iteration-count direction fill-mode;
+
+/* 示例 */
+animation: slideIn 1s ease-in-out 0s 1 normal forwards;</code></pre>
+
+            <h2>Transform 变换</h2>
+            <p>transform可以对元素进行2D或3D变换。</p>
+            
+            <h3>2D 变换函数</h3>
+            <ul>
+                <li><code>translate(x, y)</code> - 平移</li>
+                <li><code>scale(x, y)</code> - 缩放</li>
+                <li><code>rotate(angle)</code> - 旋转</li>
+                <li><code>skew(x-angle, y-angle)</code> - 倾斜</li>
+                <li><code>matrix()</code> - 矩阵变换</li>
+            </ul>
+
+            <h3>3D 变换函数</h3>
+            <ul>
+                <li><code>translate3d(x, y, z)</code> - 3D平移</li>
+                <li><code>scale3d(x, y, z)</code> - 3D缩放</li>
+                <li><code>rotate3d(x, y, z, angle)</code> - 3D旋转</li>
+                <li><code>perspective()</code> - 透视</li>
+            </ul>
+
+            <h3>变换原点</h3>
+            <pre><code>transform-origin: x y z;
+
+/* 示例 */
+transform-origin: center center;
+transform-origin: top left;
+transform-origin: 50px 50px;</code></pre>
+
+            <div class="mdn-links">
+                <h3>📚 MDN 参考文档</h3>
+                <a href="https://developer.mozilla.org/zh-CN/docs/Web/CSS/transition" target="_blank">CSS 过渡</a>
+                <a href="https://developer.mozilla.org/zh-CN/docs/Web/CSS/animation" target="_blank">CSS 动画</a>
+                <a href="https://developer.mozilla.org/zh-CN/docs/Web/CSS/transform" target="_blank">Transform</a>
+                <a href="https://developer.mozilla.org/zh-CN/docs/Web/CSS/@keyframes" target="_blank">@keyframes</a>
+            </div>
+        </aside>
+
+        <!-- 交互演示面板 -->
+        <main class="demo-panel">
+            <!-- 过渡示例1 -->
+            <section class="demo-section">
+                <h2>🎯 过渡示例1：基本过渡</h2>
+                
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="transitionDuration">持续时间: <span class="value-display" id="durationValue">0.3s</span></label>
+                        <input type="range" id="transitionDuration" min="100" max="2000" step="100" value="300">
+                    </div>
+                    <div class="control-group">
+                        <label for="timingFunction">缓动函数:</label>
+                        <select id="timingFunction">
+                            <option value="ease">ease</option>
+                            <option value="linear">linear</option>
+                            <option value="ease-in">ease-in</option>
+                            <option value="ease-out">ease-out</option>
+                            <option value="ease-in-out">ease-in-out</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="interactive-demo">
+                    <div class="transition-box" id="transitionBox">
+                        悬停我查看过渡效果
+                    </div>
+                </div>
+
+                <div class="code-display">
+                    <span class="code-label">CSS</span>
+                    <pre id="transitionCode">.box {
+    transition: all 0.3s ease;
+}
+
+.box:hover {
+    transform: scale(1.2);
+    background: #ef4444;
+}</pre>
+                </div>
+            </section>
+
+            <!-- 动画示例1 -->
+            <section class="demo-section">
+                <h2>🎯 动画示例1：关键帧动画</h2>
+                
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="animationName">选择动画:</label>
+                        <select id="animationName">
+                            <option value="bounce">弹跳 (bounce)</option>
+                            <option value="slide">滑动 (slide)</option>
+                            <option value="rotate">旋转 (rotate)</option>
+                            <option value="pulse">脉冲 (pulse)</option>
+                            <option value="shake">摇晃 (shake)</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="animationDuration">持续时间: <span class="value-display" id="animDurationValue">1s</span></label>
+                        <input type="range" id="animationDuration" min="500" max="3000" step="100" value="1000">
+                    </div>
+                    <div class="control-group">
+                        <label for="iterationCount">循环次数:</label>
+                        <select id="iterationCount">
+                            <option value="1">1次</option>
+                            <option value="3">3次</option>
+                            <option value="infinite" selected>无限</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <button id="playAnimation">播放动画</button>
+                        <button id="pauseAnimation">暂停动画</button>
+                    </div>
+                </div>
+
+                <div class="interactive-demo">
+                    <div class="animation-box" id="animationBox">
+                        动画元素
+                    </div>
+                </div>
+
+                <div class="code-display">
+                    <span class="code-label">CSS</span>
+                    <pre id="animationCode">@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-30px); }
+}
+
+.box {
+    animation: bounce 1s infinite;
+}</pre>
+                </div>
+            </section>
+
+            <!-- Transform 示例 -->
+            <section class="demo-section">
+                <h2>🎯 Transform 示例：2D/3D变换</h2>
+                
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="translateX">translateX: <span class="value-display" id="translateXValue">0px</span></label>
+                        <input type="range" id="translateX" min="-100" max="100" value="0">
+                    </div>
+                    <div class="control-group">
+                        <label for="translateY">translateY: <span class="value-display" id="translateYValue">0px</span></label>
+                        <input type="range" id="translateY" min="-100" max="100" value="0">
+                    </div>
+                    <div class="control-group">
+                        <label for="scale">scale: <span class="value-display" id="scaleValue">1</span></label>
+                        <input type="range" id="scale" min="0.5" max="2" step="0.1" value="1">
+                    </div>
+                    <div class="control-group">
+                        <label for="rotate">rotate: <span class="value-display" id="rotateValue">0deg</span></label>
+                        <input type="range" id="rotate" min="0" max="360" value="0">
+                    </div>
+                    <div class="control-group">
+                        <button id="resetTransform">重置</button>
+                    </div>
+                </div>
+
+                <div class="interactive-demo">
+                    <div class="transform-box" id="transformBox">
+                        Transform
+                    </div>
+                </div>
+
+                <div class="code-display">
+                    <span class="code-label">CSS</span>
+                    <pre id="transformCode">.box {
+    transform: translateX(0px) translateY(0px) scale(1) rotate(0deg);
+}</pre>
+                </div>
+            </section>
+
+            <!-- 综合示例 -->
+            <section class="demo-section">
+                <h2>🎯 综合示例：卡片动画</h2>
+                <p>鼠标悬停在卡片上查看组合效果：</p>
+
+                <div class="interactive-demo">
+                    <div class="card-grid">
+                        <div class="animated-card card-1">
+                            <h3>过渡效果</h3>
+                            <p>简单的缩放和阴影</p>
+                        </div>
+                        <div class="animated-card card-2">
+                            <h3>翻转效果</h3>
+                            <p>3D旋转翻转</p>
+                        </div>
+                        <div class="animated-card card-3">
+                            <h3>滑动效果</h3>
+                            <p>平移和透明度</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-display">
+                    <span class="code-label">CSS</span>
+                    <pre>.card {
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.card-flip:hover {
+    transform: rotateY(180deg);
+}
+
+.card-slide:hover {
+    transform: translateX(20px);
+    opacity: 0.8;
+}</pre>
+                </div>
+            </section>
+
+            <!-- 加载动画示例 -->
+            <section class="demo-section">
+                <h2>🎯 实用示例：加载动画</h2>
+                
+                <div class="interactive-demo">
+                    <div class="loader-container">
+                        <div class="loader spinner"></div>
+                        <div class="loader dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <div class="loader progress-bar">
+                            <div class="progress"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-display">
+                    <span class="code-label">CSS</span>
+                    <pre>@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.spinner {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes bounce {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1); }
+}
+
+.dots span {
+    animation: bounce 1.4s infinite ease-in-out;
+}</pre>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../scripts/10-animation.js"></script>
+</body>
+</html>

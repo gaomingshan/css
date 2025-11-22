@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS 预处理器 - CSS学习平台</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/topic.css">
+</head>
+<body class="topic-page">
+    <nav class="nav-bar">
+        <div class="nav-content">
+            <a href="../index.html" class="nav-home">← 返回首页</a>
+            <h1 class="nav-title">13. CSS 预处理器与后处理器</h1>
+        </div>
+    </nav>
+    <div class="topic-container">
+        <aside class="doc-panel">
+            <h1>CSS 预处理器与后处理器</h1>
+            <h2>主流预处理器</h2>
+            <h3>Sass/SCSS</h3>
+            <pre><code>// 变量
+$primary-color: #3b82f6;
+
+// 嵌套
+.nav {
+    ul { list-style: none; }
+    li { display: inline; }
+}
+
+// Mixin
+@mixin flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}</code></pre>
+            <h3>Less</h3>
+            <pre><code>@primary-color: #3b82f6;
+
+.nav {
+    ul { list-style: none; }
+}</code></pre>
+            <h2>PostCSS</h2>
+            <p>后处理器，可以自动添加浏览器前缀、优化CSS等。</p>
+            <h3>Autoprefixer</h3>
+            <pre><code>/* 输入 */
+display: flex;
+
+/* 输出 */
+display: -webkit-box;
+display: -ms-flexbox;
+display: flex;</code></pre>
+            <div class="mdn-links">
+                <h3>📚 参考资源</h3>
+                <a href="https://sass-lang.com/" target="_blank">Sass 官网</a>
+                <a href="https://lesscss.org/" target="_blank">Less 官网</a>
+                <a href="https://postcss.org/" target="_blank">PostCSS 官网</a>
+            </div>
+        </aside>
+        <main class="demo-panel">
+            <section class="demo-section">
+                <h2>🎯 预处理器示例</h2>
+                <p>预处理器需要编译工具，这里展示概念性内容</p>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

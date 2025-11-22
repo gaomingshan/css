@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>可访问性 - CSS学习平台</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/topic.css">
+</head>
+<body class="topic-page">
+    <nav class="nav-bar">
+        <div class="nav-content">
+            <a href="../index.html" class="nav-home">← 返回首页</a>
+            <h1 class="nav-title">15. 可访问性与打印样式</h1>
+        </div>
+    </nav>
+    <div class="topic-container">
+        <aside class="doc-panel">
+            <h1>可访问性与打印样式</h1>
+            <h2>焦点样式</h2>
+            <pre><code>/* 自定义焦点样式 */
+:focus {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
+
+/* 仅键盘焦点 */
+:focus-visible {
+    outline: 2px solid #3b82f6;
+}</code></pre>
+            <h2>隐藏但可访问</h2>
+            <pre><code>.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}</code></pre>
+            <h2>颜色对比度</h2>
+            <p>确保文字与背景有足够的对比度（WCAG标准）：</p>
+            <ul>
+                <li>普通文本：至少 4.5:1</li>
+                <li>大文本：至少 3:1</li>
+            </ul>
+            <h2>打印样式</h2>
+            <pre><code>@media print {
+    /* 隐藏导航 */
+    nav, .no-print {
+        display: none;
+    }
+    
+    /* 黑白打印 */
+    * {
+        color: black !important;
+        background: white !important;
+    }
+    
+    /* 显示链接地址 */
+    a[href]:after {
+        content: " (" attr(href) ")";
+    }
+}</code></pre>
+            <div class="mdn-links">
+                <h3>📚 MDN 参考</h3>
+                <a href="https://developer.mozilla.org/zh-CN/docs/Web/Accessibility" target="_blank">可访问性</a>
+                <a href="https://developer.mozilla.org/zh-CN/docs/Web/CSS/@media/print" target="_blank">打印样式</a>
+            </div>
+        </aside>
+        <main class="demo-panel">
+            <section class="demo-section">
+                <h2>🎯 可访问性示例</h2>
+                
+                <!-- 焦点样式 -->
+                <div class="demo-card">
+                    <h3>⌨️ 焦点样式演示</h3>
+                    <p>使用Tab键导航以下元素，观察焦点效果：</p>
+                    <div class="demo-result">
+                        <button style="margin: 10px; padding: 12px 24px; background: #3b82f6; color: white; border: none; border-radius: 6px; cursor: pointer;">标准按钮</button>
+                        <button style="margin: 10px; padding: 12px 24px; background: #10b981; color: white; border: none; border-radius: 6px; cursor: pointer;">成功按钮</button>
+                        <input type="text" placeholder="输入框" style="margin: 10px; padding: 12px; border: 2px solid #e5e7eb; border-radius: 6px;">
+                        <a href="#" style="margin: 10px; padding: 12px 24px; background: white; border: 2px solid #3b82f6; color: #3b82f6; text-decoration: none; border-radius: 6px; display: inline-block;">链接按钮</a>
+                    </div>
+                    <div class="code-display">
+                        <pre><code>/* 自定义焦点样式 */
+button:focus, input:focus {
+    outline: 3px solid #3b82f6;
+    outline-offset: 2px;
+}
+
+/* 仅键盘焦点 */
+button:focus-visible {
+    outline: 3px solid #3b82f6;
+}</code></pre>
+                    </div>
+                </div>
+
+                <!-- 对比度检查 -->
+                <div class="demo-card">
+                    <h3>🎨 颜色对比度检查</h3>
+                    <div class="controls">
+                        <label>
+                            文字颜色：
+                            <input type="color" id="textColorA11y" value="#1f2937" oninput="checkContrast()">
+                        </label>
+                        <label>
+                            背景颜色：
+                            <input type="color" id="bgColorA11y" value="#ffffff" oninput="checkContrast()">
+                        </label>
+                    </div>
+                    <div id="contrastDemo" class="demo-result" style="background: #ffffff; color: #1f2937; padding: 30px; border-radius: 8px; text-align: center;">
+                        <h4 style="margin-top: 0;">这是示例文字</h4>
+                        <p>调整颜色查看对比度结果</p>
+                        <div id="contrastResult" style="margin-top: 20px; padding: 15px; background: rgba(0,0,0,0.05); border-radius: 6px;">
+                            <strong>对比度：</strong><span id="contrastRatio">21:1</span><br>
+                            <strong>WCAG等级：</strong><span id="wcagLevel">AAA ✅</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 屏幕阅读器支持 -->
+                <div class="demo-card">
+                    <h3>👓 屏幕阅读器友好</h3>
+                    <div class="demo-result">
+                        <button aria-label="关闭对话框" style="padding: 10px 20px; margin: 10px; border: 2px solid #e5e7eb; background: white; border-radius: 6px; cursor: pointer;">
+                            ✕
+                            <span class="sr-only" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;">关闭</span>
+                        </button>
+                        <div role="alert" aria-live="polite" style="padding: 15px; background: #dbeafe; border-left: 4px solid #3b82f6; border-radius: 4px; margin: 10px 0;">
+                            <strong>重要提示：</strong>这条消息会被屏幕阅读器播报
+                        </div>
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect fill='%233b82f6' width='100' height='100'/%3E%3C/svg%3E" alt="示例图片的详细描述" style="border-radius: 8px; margin: 10px;">
+                    </div>
+                    <div class="code-display">
+                        <pre><code>/* 隐藏但对屏幕阅读器可见 */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ARIA属性 */
+&lt;button aria-label="关闭"&gt;×&lt;/button&gt;
+&lt;div role="alert" aria-live="polite"&gt;...&lt;/div&gt;</code></pre>
+                    </div>
+                </div>
+
+                <!-- 键盘导航测试 -->
+                <div class="demo-card">
+                    <h3>⌨️ 键盘导航测试</h3>
+                    <p>使用Tab、Shift+Tab、Enter、Space测试以下组件：</p>
+                    <div class="demo-result">
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <button tabindex="0" style="padding: 10px 20px; background: #3b82f6; color: white; border: none; border-radius: 6px; cursor: pointer;">按钮1</button>
+                            <button tabindex="0" style="padding: 10px 20px; background: #10b981; color: white; border: none; border-radius: 6px; cursor: pointer;">按钮2</button>
+                            <button tabindex="0" style="padding: 10px 20px; background: #f59e0b; color: white; border: none; border-radius: 6px; cursor: pointer;">按钮3</button>
+                            <button tabindex="-1" style="padding: 10px 20px; background: #6b7280; color: white; border: none; border-radius: 6px; cursor: not-allowed;" disabled>禁用按钮</button>
+                        </div>
+                        <p style="margin-top: 15px; padding: 10px; background: #fef3c7; border-radius: 6px; font-size: 14px;">
+                            💡 <strong>提示：</strong>tabindex="0"使元素可聚焦，tabindex="-1"使其不在Tab序列中
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 打印样式预览 -->
+                <div class="demo-card">
+                    <h3>🖨️ 打印样式预览</h3>
+                    <p>按Ctrl+P查看打印预览（导航栏会隐藏）</p>
+                    <div class="demo-result">
+                        <div class="print-preview" style="border: 2px dashed #e5e7eb; padding: 20px; border-radius: 8px;">
+                            <h4>文档标题</h4>
+                            <p>这是主要内容区域，打印时会保留。</p>
+                            <div class="no-print" style="background: #fee2e2; padding: 10px; border-radius: 6px; margin: 10px 0;">
+                                这部分内容标记为 class="no-print"，打印时会隐藏
+                            </div>
+                            <a href="https://example.com">示例链接</a>（打印时会显示完整URL）
+                        </div>
+                    </div>
+                    <div class="code-display">
+                        <pre><code>@media print {
+    /* 隐藏导航和不必要内容 */
+    nav, .no-print {
+        display: none !important;
+    }
+    
+    /* 显示链接地址 */
+    a[href]:after {
+        content: " (" attr(href) ")";
+    }
+    
+    /* 优化打印 */
+    body {
+        font-size: 12pt;
+        color: black;
+        background: white;
+    }
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <style>
+        @media print {
+            nav, .no-print {
+                display: none !important;
+            }
+            a[href]:after {
+                content: " (" attr(href) ")";
+                font-size: 0.8em;
+                color: #666;
+            }
+        }
+        
+        button:focus, input:focus, a:focus {
+            outline: 3px solid #3b82f6;
+            outline-offset: 2px;
+        }
+    </style>
+
+    <script>
+        // 对比度计算
+        function checkContrast() {
+            const textColor = document.getElementById('textColorA11y').value;
+            const bgColor = document.getElementById('bgColorA11y').value;
+            const demo = document.getElementById('contrastDemo');
+            
+            demo.style.color = textColor;
+            demo.style.background = bgColor;
+            
+            // 简化的对比度计算（实际应该更复杂）
+            const ratio = calculateContrast(textColor, bgColor);
+            document.getElementById('contrastRatio').textContent = ratio.toFixed(2) + ':1';
+            
+            let level = '';
+            if (ratio >= 7) {
+                level = 'AAA ✅ (优秀)';
+            } else if (ratio >= 4.5) {
+                level = 'AA ✅ (良好)';
+            } else if (ratio >= 3) {
+                level = 'A ⚠️ (一般)';
+            } else {
+                level = '❌ (不合格)';
+            }
+            document.getElementById('wcagLevel').textContent = level;
+        }
+        
+        // 简化的对比度计算
+        function calculateContrast(color1, color2) {
+            const l1 = getLuminance(color1);
+            const l2 = getLuminance(color2);
+            const lighter = Math.max(l1, l2);
+            const darker = Math.min(l1, l2);
+            return (lighter + 0.05) / (darker + 0.05);
+        }
+        
+        function getLuminance(color) {
+            const rgb = parseInt(color.slice(1), 16);
+            const r = ((rgb >> 16) & 0xff) / 255;
+            const g = ((rgb >> 8) & 0xff) / 255;
+            const b = (rgb & 0xff) / 255;
+            
+            const [rs, gs, bs] = [r, g, b].map(c => {
+                return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+            });
+            
+            return 0.2126 * rs + 0.7152 * gs + 0.0722 * bs;
+        }
+    </script>
+</body>
+</html>

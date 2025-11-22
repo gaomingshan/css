@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>响应式设计 - CSS学习平台</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/topic.css">
+</head>
+<body class="topic-page">
+    <nav class="nav-bar">
+        <div class="nav-content">
+            <a href="../index.html" class="nav-home">← 返回首页</a>
+            <h1 class="nav-title">09. 响应式设计与媒体查询</h1>
+        </div>
+    </nav>
+    <div class="topic-container">
+        <aside class="doc-panel">
+            <h1>响应式设计与媒体查询</h1>
+            <h2>媒体查询（Media Queries）</h2>
+            <p>根据设备特性应用不同的CSS规则。</p>
+            <pre><code>@media screen and (max-width: 768px) {
+    /* 移动端样式 */
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    /* 平板样式 */
+}
+
+@media (min-width: 1025px) {
+    /* 桌面样式 */
+}</code></pre>
+            <h2>常见断点</h2>
+            <ul>
+                <li><strong>移动端：</strong>< 768px</li>
+                <li><strong>平板：</strong>768px - 1024px</li>
+                <li><strong>桌面：</strong>> 1024px</li>
+            </ul>
+            <h2>响应式单位</h2>
+            <ul>
+                <li><code>rem</code> - 相对根元素字体大小</li>
+                <li><code>em</code> - 相对父元素字体大小</li>
+                <li><code>vw/vh</code> - 视口宽度/高度百分比</li>
+                <li><code>%</code> - 百分比</li>
+            </ul>
+            <h2>Viewport元标签</h2>
+            <pre><code>&lt;meta name="viewport" 
+      content="width=device-width, initial-scale=1.0"&gt;</code></pre>
+            <div class="mdn-links">
+                <h3>📚 MDN 参考</h3>
+                <a href="https://developer.mozilla.org/zh-CN/docs/Web/CSS/Media_Queries" target="_blank">媒体查询</a>
+                <a href="https://developer.mozilla.org/zh-CN/docs/Learn/CSS/CSS_layout/Responsive_Design" target="_blank">响应式设计</a>
+            </div>
+        </aside>
+        <main class="demo-panel">
+            <section class="demo-section">
+                <h2>🎯 响应式设计演示</h2>
+                <p>调整浏览器窗口大小查看效果</p>
+                <style>
+                    .responsive-demo {
+                        background: #3b82f6;
+                        color: white;
+                        padding: 2rem;
+                        border-radius: 8px;
+                        text-align: center;
+                    }
+                    @media (max-width: 768px) {
+                        .responsive-demo { background: #ef4444; }
+                        .responsive-demo::after { content: " - 移动端"; }
+                    }
+                    @media (min-width: 769px) and (max-width: 1024px) {
+                        .responsive-demo { background: #f59e0b; }
+                        .responsive-demo::after { content: " - 平板"; }
+                    }
+                    @media (min-width: 1025px) {
+                        .responsive-demo { background: #10b981; }
+                        .responsive-demo::after { content: " - 桌面"; }
+                    }
+                </style>
+                <div class="interactive-demo">
+                    <div class="responsive-demo">当前设备</div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

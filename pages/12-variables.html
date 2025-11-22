@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS 变量 - CSS学习平台</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/topic.css">
+</head>
+<body class="topic-page">
+    <nav class="nav-bar">
+        <div class="nav-content">
+            <a href="../index.html" class="nav-home">← 返回首页</a>
+            <h1 class="nav-title">12. CSS 变量与自定义属性</h1>
+        </div>
+    </nav>
+    <div class="topic-container">
+        <aside class="doc-panel">
+            <h1>CSS 变量与自定义属性</h1>
+            <h2>定义和使用</h2>
+            <pre><code>:root {
+    --primary-color: #3b82f6;
+    --spacing: 16px;
+    --font-size: 1rem;
+}
+
+.element {
+    color: var(--primary-color);
+    padding: var(--spacing);
+    font-size: var(--font-size);
+}</code></pre>
+            <h2>作用域</h2>
+            <p>变量具有继承性和作用域：</p>
+            <pre><code>:root {
+    --color: blue;
+}
+
+.container {
+    --color: red; /* 覆盖 */
+}
+
+.child {
+    color: var(--color); /* 使用父级的值 */
+}</code></pre>
+            <h2>默认值</h2>
+            <pre><code>color: var(--custom-color, #000); /* 如果未定义，使用黑色 */</code></pre>
+            <h2>动态主题</h2>
+            <p>通过JavaScript动态修改CSS变量实现主题切换。</p>
+            <div class="mdn-links">
+                <h3>📚 MDN 参考</h3>
+                <a href="https://developer.mozilla.org/zh-CN/docs/Web/CSS/Using_CSS_custom_properties" target="_blank">自定义属性</a>
+                <a href="https://developer.mozilla.org/zh-CN/docs/Web/CSS/var" target="_blank">var()</a>
+            </div>
+        </aside>
+        <main class="demo-panel">
+            <section class="demo-section">
+                <h2>🎯 CSS 变量演示</h2>
+                
+                <!-- 主题切换 -->
+                <div class="demo-card">
+                    <h3>💡 动态主题切换</h3>
+                    <div class="controls">
+                        <button onclick="setTheme('light')">☀️ 浅色主题</button>
+                        <button onclick="setTheme('dark')">🌙 深色主题</button>
+                        <button onclick="setTheme('blue')">🔵 蓝色主题</button>
+                        <button onclick="setTheme('purple')">🟣 紫色主题</button>
+                    </div>
+                    <div id="themeDemo" class="demo-result" style="--primary: #3b82f6; --bg: #ffffff; --text: #1f2937; background: var(--bg); color: var(--text); padding: 30px; border-radius: 8px; border: 2px solid var(--primary);">
+                        <h4 style="color: var(--primary); margin-top: 0;">动态主题示例</h4>
+                        <p>这是一个使用CSS变量实现的主题系统，点击上方按钮切换不同主题。</p>
+                        <button style="background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer;">主题按钮</button>
+                    </div>
+                </div>
+
+                <!-- 颜色方案编辑器 -->
+                <div class="demo-card">
+                    <h3>🎨 颜色方案编辑器</h3>
+                    <div class="controls">
+                        <label>
+                            主色：
+                            <input type="color" id="primaryColor" value="#3b82f6" oninput="updateColors()">
+                        </label>
+                        <label>
+                            背景色：
+                            <input type="color" id="bgColor" value="#f3f4f6" oninput="updateColors()">
+                        </label>
+                        <label>
+                            文字色：
+                            <input type="color" id="textColor" value="#1f2937" oninput="updateColors()">
+                        </label>
+                    </div>
+                    <div id="colorDemo" class="demo-result" style="--demo-primary: #3b82f6; --demo-bg: #f3f4f6; --demo-text: #1f2937; background: var(--demo-bg); color: var(--demo-text); padding: 30px; border-radius: 8px;">
+                        <div style="background: var(--demo-primary); color: white; padding: 20px; border-radius: 6px; margin-bottom: 15px;">
+                            <h4 style="margin: 0 0 10px 0;">自定义颜色方案</h4>
+                            <p style="margin: 0;">通过CSS变量动态调整配色方案</p>
+                        </div>
+                        <p style="margin: 0;">内容区域使用变量定义的背景色和文字色</p>
+                    </div>
+                </div>
+
+                <!-- 尺寸调整 -->
+                <div class="demo-card">
+                    <h3>📏 尺寸调整系统</h3>
+                    <div class="controls">
+                        <label>
+                            字体大小：
+                            <input type="range" id="fontSize" min="12" max="24" value="16" oninput="updateSize()">
+                            <span id="fontSizeValue">16px</span>
+                        </label>
+                        <label>
+                            间距：
+                            <input type="range" id="spacing" min="8" max="32" value="16" oninput="updateSize()">
+                            <span id="spacingValue">16px</span>
+                        </label>
+                    </div>
+                    <div id="sizeDemo" class="demo-result" style="--demo-font: 16px; --demo-spacing: 16px; font-size: var(--demo-font); padding: var(--demo-spacing); background: #f9fafb; border-radius: 8px;">
+                        <h4 style="margin: 0 0 var(--demo-spacing) 0;">响应式尺寸系统</h4>
+                        <p style="margin: 0 0 var(--demo-spacing) 0;">所有文字大小和间距都通过CSS变量控制</p>
+                        <div style="background: white; padding: var(--demo-spacing); border-radius: 6px;">
+                            <p style="margin: 0;">嵌套元素也会继承这些变量的值</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 代码示例 -->
+                <div class="code-display">
+                    <h4>💻 实现代码</h4>
+                    <pre><code>/* 定义CSS变量 */
+:root {
+    --primary-color: #3b82f6;
+    --bg-color: #ffffff;
+    --text-color: #1f2937;
+    --font-size: 16px;
+    --spacing: 16px;
+}
+
+/* 使用变量 */
+.themed-element {
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-size: var(--font-size);
+    padding: var(--spacing);
+}
+
+/* JavaScript动态修改 */
+document.documentElement.style.setProperty('--primary-color', '#10b981');</code></pre>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // 主题切换
+        function setTheme(theme) {
+            const demo = document.getElementById('themeDemo');
+            const themes = {
+                light: { primary: '#3b82f6', bg: '#ffffff', text: '#1f2937' },
+                dark: { primary: '#60a5fa', bg: '#1f2937', text: '#f3f4f6' },
+                blue: { primary: '#0ea5e9', bg: '#e0f2fe', text: '#0c4a6e' },
+                purple: { primary: '#a855f7', bg: '#faf5ff', text: '#581c87' }
+            };
+            const colors = themes[theme];
+            demo.style.setProperty('--primary', colors.primary);
+            demo.style.setProperty('--bg', colors.bg);
+            demo.style.setProperty('--text', colors.text);
+        }
+
+        // 颜色方案更新
+        function updateColors() {
+            const demo = document.getElementById('colorDemo');
+            const primary = document.getElementById('primaryColor').value;
+            const bg = document.getElementById('bgColor').value;
+            const text = document.getElementById('textColor').value;
+            
+            demo.style.setProperty('--demo-primary', primary);
+            demo.style.setProperty('--demo-bg', bg);
+            demo.style.setProperty('--demo-text', text);
+        }
+
+        // 尺寸更新
+        function updateSize() {
+            const demo = document.getElementById('sizeDemo');
+            const fontSize = document.getElementById('fontSize').value;
+            const spacing = document.getElementById('spacing').value;
+            
+            demo.style.setProperty('--demo-font', fontSize + 'px');
+            demo.style.setProperty('--demo-spacing', spacing + 'px');
+            
+            document.getElementById('fontSizeValue').textContent = fontSize + 'px';
+            document.getElementById('spacingValue').textContent = spacing + 'px';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>视觉效果与滤镜 - CSS学习平台</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/topic.css">
+</head>
+<body class="topic-page">
+    <nav class="nav-bar">
+        <div class="nav-content">
+            <a href="../index.html" class="nav-home">← 返回首页</a>
+            <h1 class="nav-title">11. 视觉效果与滤镜</h1>
+        </div>
+    </nav>
+    <div class="topic-container">
+        <aside class="doc-panel">
+            <h1>视觉效果与滤镜</h1>
+            <h2>CSS 滤镜（Filter）</h2>
+            <ul>
+                <li><code>blur(px)</code> - 模糊</li>
+                <li><code>brightness(%)</code> - 亮度</li>
+                <li><code>contrast(%)</code> - 对比度</li>
+                <li><code>grayscale(%)</code> - 灰度</li>
+                <li><code>hue-rotate(deg)</code> - 色相旋转</li>
+                <li><code>saturate(%)</code> - 饱和度</li>
+                <li><code>sepia(%)</code> - 褐色</li>
+                <li><code>opacity(%)</code> - 透明度</li>
+            </ul>
+            <pre><code>filter: blur(5px);
+filter: brightness(150%);
+filter: blur(5px) brightness(150%); /* 组合 */</code></pre>
+            <h2>混合模式</h2>
+            <pre><code>mix-blend-mode: multiply | screen | overlay | darken | lighten;
+background-blend-mode: multiply;</code></pre>
+            <h2>裁剪路径</h2>
+            <pre><code>clip-path: circle(50%);
+clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);</code></pre>
+            <div class="mdn-links">
+                <h3>📚 MDN 参考</h3>
+                <a href="https://developer.mozilla.org/zh-CN/docs/Web/CSS/filter" target="_blank">filter</a>
+                <a href="https://developer.mozilla.org/zh-CN/docs/Web/CSS/mix-blend-mode" target="_blank">mix-blend-mode</a>
+                <a href="https://developer.mozilla.org/zh-CN/docs/Web/CSS/clip-path" target="_blank">clip-path</a>
+            </div>
+        </aside>
+        <main class="demo-panel">
+            <section class="demo-section">
+                <h2>🎯 示例1：CSS 滤镜控制器</h2>
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="blur">Blur: <span id="blurVal" class="value-display">0px</span></label>
+                        <input type="range" id="blur" min="0" max="20" value="0">
+                    </div>
+                    <div class="control-group">
+                        <label for="brightness">Brightness: <span id="brightnessVal" class="value-display">100%</span></label>
+                        <input type="range" id="brightness" min="0" max="200" value="100">
+                    </div>
+                    <div class="control-group">
+                        <label for="contrast">Contrast: <span id="contrastVal" class="value-display">100%</span></label>
+                        <input type="range" id="contrast" min="0" max="200" value="100">
+                    </div>
+                    <div class="control-group">
+                        <label for="grayscale">Grayscale: <span id="grayscaleVal" class="value-display">0%</span></label>
+                        <input type="range" id="grayscale" min="0" max="100" value="0">
+                    </div>
+                    <div class="control-group">
+                        <label for="hueRotate">Hue Rotate: <span id="hueRotateVal" class="value-display">0deg</span></label>
+                        <input type="range" id="hueRotate" min="0" max="360" value="0">
+                    </div>
+                    <div class="control-group">
+                        <label for="saturate">Saturate: <span id="saturateVal" class="value-display">100%</span></label>
+                        <input type="range" id="saturate" min="0" max="200" value="100">
+                    </div>
+                    <div class="control-group">
+                        <label for="sepia">Sepia: <span id="sepiaVal" class="value-display">0%</span></label>
+                        <input type="range" id="sepia" min="0" max="100" value="0">
+                    </div>
+                    <div class="control-group">
+                        <button id="resetFilters">重置滤镜</button>
+                    </div>
+                </div>
+                <div class="interactive-demo">
+                    <div id="filterBox" style="width: 300px; height: 200px; margin: 0 auto; background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; font-weight: bold;">
+                        滤镜效果
+                    </div>
+                </div>
+                <div class="code-display">
+                    <pre id="filterCode">.element {
+    filter: none;
+}</pre>
+                </div>
+            </section>
+
+            <section class="demo-section">
+                <h2>🎯 示例2：混合模式（Mix Blend Mode）</h2>
+                <p>混合模式定义元素与背景的混合方式：</p>
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="blendMode">Blend Mode:</label>
+                        <select id="blendMode">
+                            <option value="normal">normal</option>
+                            <option value="multiply">multiply</option>
+                            <option value="screen">screen</option>
+                            <option value="overlay">overlay</option>
+                            <option value="darken">darken</option>
+                            <option value="lighten">lighten</option>
+                            <option value="color-dodge">color-dodge</option>
+                            <option value="color-burn">color-burn</option>
+                            <option value="difference">difference</option>
+                            <option value="exclusion">exclusion</option>
+                            <option value="hue">hue</option>
+                            <option value="saturation">saturation</option>
+                            <option value="color">color</option>
+                            <option value="luminosity">luminosity</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="interactive-demo" style="background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1); padding: 40px;">
+                    <div id="blendBox" style="background: #3b82f6; color: white; padding: 40px; text-align: center; border-radius: 12px; font-size: 1.5rem; font-weight: bold; mix-blend-mode: normal;">
+                        混合模式
+                    </div>
+                </div>
+                <div class="code-display">
+                    <pre id="blendCode">.element {
+    mix-blend-mode: normal;
+}</pre>
+                </div>
+            </section>
+
+            <section class="demo-section">
+                <h2>🎯 示例3：裁剪路径（Clip Path）</h2>
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="clipPath">Clip Path:</label>
+                        <select id="clipPath">
+                            <option value="none">none</option>
+                            <option value="circle(50%)">circle(50%)</option>
+                            <option value="ellipse(50% 30%)">ellipse(50% 30%)</option>
+                            <option value="polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)">菱形</option>
+                            <option value="polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%)">五角星</option>
+                            <option value="polygon(0% 0%, 100% 0%, 100% 75%, 75% 75%, 75% 100%, 50% 75%, 0% 75%)">箭头</option>
+                            <option value="polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%)">梯形</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="interactive-demo">
+                    <div id="clipBox" style="width: 300px; height: 300px; margin: 0 auto; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; font-weight: bold;">
+                        裁剪形状
+                    </div>
+                </div>
+                <div class="code-display">
+                    <pre id="clipCode">.element {
+    clip-path: none;
+}</pre>
+                </div>
+            </section>
+
+            <section class="demo-section">
+                <h2>🎯 示例4：常见滤镜效果预设</h2>
+                <div class="interactive-demo">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                        <div style="text-align: center;">
+                            <div style="width: 100%; height: 150px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 8px; margin-bottom: 10px;"></div>
+                            <p><strong>原始</strong></p>
+                            <code>filter: none;</code>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="width: 100%; height: 150px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 8px; margin-bottom: 10px; filter: blur(5px);"></div>
+                            <p><strong>模糊</strong></p>
+                            <code>filter: blur(5px);</code>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="width: 100%; height: 150px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 8px; margin-bottom: 10px; filter: grayscale(100%);"></div>
+                            <p><strong>灰度</strong></p>
+                            <code>filter: grayscale(100%);</code>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="width: 100%; height: 150px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 8px; margin-bottom: 10px; filter: sepia(100%);"></div>
+                            <p><strong>褐色</strong></p>
+                            <code>filter: sepia(100%);</code>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="width: 100%; height: 150px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 8px; margin-bottom: 10px; filter: hue-rotate(180deg);"></div>
+                            <p><strong>色相旋转</strong></p>
+                            <code>filter: hue-rotate(180deg);</code>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="width: 100%; height: 150px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 8px; margin-bottom: 10px; filter: brightness(150%);"></div>
+                            <p><strong>增亮</strong></p>
+                            <code>filter: brightness(150%);</code>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // 示例1：CSS滤镜
+        const blur = document.getElementById('blur');
+        const brightness = document.getElementById('brightness');
+        const contrast = document.getElementById('contrast');
+        const grayscale = document.getElementById('grayscale');
+        const hueRotate = document.getElementById('hueRotate');
+        const saturate = document.getElementById('saturate');
+        const sepia = document.getElementById('sepia');
+        const filterBox = document.getElementById('filterBox');
+        const filterCode = document.getElementById('filterCode');
+        const resetFilters = document.getElementById('resetFilters');
+
+        const blurVal = document.getElementById('blurVal');
+        const brightnessVal = document.getElementById('brightnessVal');
+        const contrastVal = document.getElementById('contrastVal');
+        const grayscaleVal = document.getElementById('grayscaleVal');
+        const hueRotateVal = document.getElementById('hueRotateVal');
+        const saturateVal = document.getElementById('saturateVal');
+        const sepiaVal = document.getElementById('sepiaVal');
+
+        function updateFilter() {
+            const filters = [];
+            const b = blur.value;
+            const br = brightness.value;
+            const c = contrast.value;
+            const g = grayscale.value;
+            const h = hueRotate.value;
+            const s = saturate.value;
+            const se = sepia.value;
+
+            if (b > 0) filters.push(`blur(${b}px)`);
+            if (br != 100) filters.push(`brightness(${br}%)`);
+            if (c != 100) filters.push(`contrast(${c}%)`);
+            if (g > 0) filters.push(`grayscale(${g}%)`);
+            if (h > 0) filters.push(`hue-rotate(${h}deg)`);
+            if (s != 100) filters.push(`saturate(${s}%)`);
+            if (se > 0) filters.push(`sepia(${se}%)`);
+
+            const filterStr = filters.length > 0 ? filters.join(' ') : 'none';
+            filterBox.style.filter = filterStr;
+
+            blurVal.textContent = b + 'px';
+            brightnessVal.textContent = br + '%';
+            contrastVal.textContent = c + '%';
+            grayscaleVal.textContent = g + '%';
+            hueRotateVal.textContent = h + 'deg';
+            saturateVal.textContent = s + '%';
+            sepiaVal.textContent = se + '%';
+
+            filterCode.textContent = `.element {\n    filter: ${filterStr};\n}`;
+        }
+
+        blur.addEventListener('input', updateFilter);
+        brightness.addEventListener('input', updateFilter);
+        contrast.addEventListener('input', updateFilter);
+        grayscale.addEventListener('input', updateFilter);
+        hueRotate.addEventListener('input', updateFilter);
+        saturate.addEventListener('input', updateFilter);
+        sepia.addEventListener('input', updateFilter);
+
+        resetFilters.addEventListener('click', () => {
+            blur.value = 0;
+            brightness.value = 100;
+            contrast.value = 100;
+            grayscale.value = 0;
+            hueRotate.value = 0;
+            saturate.value = 100;
+            sepia.value = 0;
+            updateFilter();
+        });
+
+        // 示例2：混合模式
+        const blendMode = document.getElementById('blendMode');
+        const blendBox = document.getElementById('blendBox');
+        const blendCode = document.getElementById('blendCode');
+
+        function updateBlend() {
+            const mode = blendMode.value;
+            blendBox.style.mixBlendMode = mode;
+            blendCode.textContent = `.element {\n    mix-blend-mode: ${mode};\n}`;
+        }
+
+        blendMode.addEventListener('change', updateBlend);
+
+        // 示例3：裁剪路径
+        const clipPath = document.getElementById('clipPath');
+        const clipBox = document.getElementById('clipBox');
+        const clipCode = document.getElementById('clipCode');
+
+        function updateClip() {
+            const path = clipPath.value;
+            clipBox.style.clipPath = path;
+            clipCode.textContent = `.element {\n    clip-path: ${path};\n}`;
+        }
+
+        clipPath.addEventListener('change', updateClip);
+    </script>
+</body>
+</html>

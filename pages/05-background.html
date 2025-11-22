@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>背景与渐变 - CSS学习平台</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/topic.css">
+    <style>
+        .bg-demo {
+            width: 100%;
+            height: 200px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .gradient-examples {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .gradient-box {
+            height: 150px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="topic-page">
+    <nav class="nav-bar">
+        <div class="nav-content">
+            <a href="../index.html" class="nav-home">← 返回首页</a>
+            <h1 class="nav-title">05. 背景与渐变</h1>
+        </div>
+    </nav>
+
+    <div class="topic-container">
+        <aside class="doc-panel">
+            <h1>背景与渐变</h1>
+            
+            <h2>背景属性</h2>
+            <ul>
+                <li><code>background-color</code> - 背景颜色</li>
+                <li><code>background-image</code> - 背景图片</li>
+                <li><code>background-size</code> - 尺寸（cover, contain, 具体值）</li>
+                <li><code>background-position</code> - 位置</li>
+                <li><code>background-repeat</code> - 重复（repeat, no-repeat）</li>
+                <li><code>background-attachment</code> - 滚动（scroll, fixed）</li>
+            </ul>
+
+            <h2>线性渐变</h2>
+            <pre><code>background: linear-gradient(direction, color1, color2);
+
+/* 示例 */
+background: linear-gradient(to right, #667eea, #764ba2);
+background: linear-gradient(45deg, red, blue);
+background: linear-gradient(to bottom, #f00 0%, #0f0 50%, #00f 100%);</code></pre>
+
+            <h2>径向渐变</h2>
+            <pre><code>background: radial-gradient(shape size at position, color1, color2);
+
+/* 示例 */
+background: radial-gradient(circle, #667eea, #764ba2);
+background: radial-gradient(ellipse at center, red, blue);</code></pre>
+
+            <div class="mdn-links">
+                <h3>📚 MDN 参考</h3>
+                <a href="https://developer.mozilla.org/zh-CN/docs/Web/CSS/background" target="_blank">background</a>
+                <a href="https://developer.mozilla.org/zh-CN/docs/Web/CSS/gradient" target="_blank">CSS 渐变</a>
+            </div>
+        </aside>
+
+        <main class="demo-panel">
+            <section class="demo-section">
+                <h2>🎯 线性渐变生成器</h2>
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="gradAngle">角度: <span id="angleVal" class="value-display">90deg</span></label>
+                        <input type="range" id="gradAngle" min="0" max="360" value="90">
+                    </div>
+                    <div class="control-group">
+                        <label for="color1">起始颜色:</label>
+                        <input type="color" id="color1" value="#667eea">
+                    </div>
+                    <div class="control-group">
+                        <label for="color2">结束颜色:</label>
+                        <input type="color" id="color2" value="#764ba2">
+                    </div>
+                </div>
+                <div class="interactive-demo">
+                    <div class="bg-demo" id="gradDemo">渐变预览</div>
+                </div>
+                <div class="code-display">
+                    <pre id="gradCode">background: linear-gradient(90deg, #667eea, #764ba2);</pre>
+                </div>
+            </section>
+
+            <section class="demo-section">
+                <h2>🎯 常见渐变示例</h2>
+                <div class="gradient-examples">
+                    <div class="gradient-box" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        紫色渐变
+                    </div>
+                    <div class="gradient-box" style="background: linear-gradient(to right, #f093fb 0%, #f5576c 100%);">
+                        粉红渐变
+                    </div>
+                    <div class="gradient-box" style="background: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%);">
+                        青绿渐变
+                    </div>
+                    <div class="gradient-box" style="background: radial-gradient(circle, #ffecd2 0%, #fcb69f 100%);">
+                        径向渐变
+                    </div>
+                    <div class="gradient-box" style="background: linear-gradient(to right, #fa709a 0%, #fee140 100%);">
+                        橙粉渐变
+                    </div>
+                    <div class="gradient-box" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);">
+                        三色渐变
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const gradAngle = document.getElementById('gradAngle');
+        const color1 = document.getElementById('color1');
+        const color2 = document.getElementById('color2');
+        const gradDemo = document.getElementById('gradDemo');
+        const gradCode = document.getElementById('gradCode');
+        const angleVal = document.getElementById('angleVal');
+
+        function updateGradient() {
+            const angle = gradAngle.value + 'deg';
+            const c1 = color1.value;
+            const c2 = color2.value;
+            
+            const gradient = `linear-gradient(${angle}, ${c1}, ${c2})`;
+            gradDemo.style.background = gradient;
+            angleVal.textContent = angle;
+            gradCode.textContent = `background: ${gradient};`;
+        }
+
+        gradAngle.addEventListener('input', updateGradient);
+        color1.addEventListener('input', updateGradient);
+        color2.addEventListener('input', updateGradient);
+        updateGradient();
+    </script>
+</body>
+</html>

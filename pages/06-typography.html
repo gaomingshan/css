@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>字体与文本样式 - CSS学习平台</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/topic.css">
+</head>
+<body class="topic-page">
+    <nav class="nav-bar">
+        <div class="nav-content">
+            <a href="../index.html" class="nav-home">← 返回首页</a>
+            <h1 class="nav-title">06. 字体与文本样式</h1>
+        </div>
+    </nav>
+    <div class="topic-container">
+        <aside class="doc-panel">
+            <h1>字体与文本样式</h1>
+            <h2>字体属性</h2>
+            <ul>
+                <li><code>font-family</code> - 字体族</li>
+                <li><code>font-size</code> - 字体大小</li>
+                <li><code>font-weight</code> - 字体粗细（100-900）</li>
+                <li><code>font-style</code> - 字体样式（italic）</li>
+                <li><code>line-height</code> - 行高</li>
+            </ul>
+            <h2>文本属性</h2>
+            <ul>
+                <li><code>text-align</code> - 对齐方式</li>
+                <li><code>text-decoration</code> - 文本装饰</li>
+                <li><code>text-transform</code> - 大小写转换</li>
+                <li><code>letter-spacing</code> - 字间距</li>
+                <li><code>word-spacing</code> - 词间距</li>
+                <li><code>text-shadow</code> - 文本阴影</li>
+            </ul>
+            <div class="mdn-links">
+                <h3>📚 MDN 参考</h3>
+                <a href="https://developer.mozilla.org/zh-CN/docs/Web/CSS/font" target="_blank">字体</a>
+                <a href="https://developer.mozilla.org/zh-CN/docs/Web/CSS/text-align" target="_blank">文本对齐</a>
+            </div>
+        </aside>
+        <main class="demo-panel">
+            <section class="demo-section">
+                <h2>🎯 示例1：字体属性</h2>
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="fontFamily">Font Family:</label>
+                        <select id="fontFamily">
+                            <option value="Arial, sans-serif">Arial</option>
+                            <option value="'Times New Roman', serif">Times New Roman</option>
+                            <option value="'Courier New', monospace">Courier New</option>
+                            <option value="Georgia, serif">Georgia</option>
+                            <option value="Verdana, sans-serif">Verdana</option>
+                            <option value="'Comic Sans MS', cursive">Comic Sans MS</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="fontSize">Font Size: <span id="fontSizeVal" class="value-display">20px</span></label>
+                        <input type="range" id="fontSize" min="12" max="48" value="20">
+                    </div>
+                    <div class="control-group">
+                        <label for="fontWeight">Font Weight:</label>
+                        <select id="fontWeight">
+                            <option value="100">100 - Thin</option>
+                            <option value="300">300 - Light</option>
+                            <option value="400" selected>400 - Normal</option>
+                            <option value="500">500 - Medium</option>
+                            <option value="700">700 - Bold</option>
+                            <option value="900">900 - Black</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="fontStyle">Font Style:</label>
+                        <select id="fontStyle">
+                            <option value="normal">Normal</option>
+                            <option value="italic">Italic</option>
+                            <option value="oblique">Oblique</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="lineHeight">Line Height: <span id="lineHeightVal" class="value-display">1.6</span></label>
+                        <input type="range" id="lineHeight" min="1" max="3" step="0.1" value="1.6">
+                    </div>
+                </div>
+                <div class="interactive-demo">
+                    <p id="fontDemo" style="font-size: 20px; line-height: 1.6;">
+                        这是一段示例文本，用于展示字体属性的效果。Lorem ipsum dolor sit amet, consectetur adipiscing elit. 你可以调整上方的控制器来查看不同字体属性的效果。
+                    </p>
+                </div>
+                <div class="code-display">
+                    <pre id="fontCode">.text {
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1.6;
+}</pre>
+                </div>
+            </section>
+
+            <section class="demo-section">
+                <h2>🎯 示例2：文本对齐与装饰</h2>
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="textAlign">Text Align:</label>
+                        <select id="textAlign">
+                            <option value="left">Left</option>
+                            <option value="center">Center</option>
+                            <option value="right">Right</option>
+                            <option value="justify">Justify</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="textDecoration">Text Decoration:</label>
+                        <select id="textDecoration">
+                            <option value="none">None</option>
+                            <option value="underline">Underline</option>
+                            <option value="overline">Overline</option>
+                            <option value="line-through">Line-through</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="textTransform">Text Transform:</label>
+                        <select id="textTransform">
+                            <option value="none">None</option>
+                            <option value="uppercase">UPPERCASE</option>
+                            <option value="lowercase">lowercase</option>
+                            <option value="capitalize">Capitalize</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="interactive-demo">
+                    <p id="textDemo" style="padding: 20px; background: white; border-radius: 8px;">
+                        这是一段示例文本，用于展示文本对齐和装饰效果。Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                    </p>
+                </div>
+                <div class="code-display">
+                    <pre id="textCode">.text {
+    text-align: left;
+    text-decoration: none;
+    text-transform: none;
+}</pre>
+                </div>
+            </section>
+
+            <section class="demo-section">
+                <h2>🎯 示例3：字间距与词间距</h2>
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="letterSpacing">Letter Spacing: <span id="letterSpacingVal" class="value-display">0px</span></label>
+                        <input type="range" id="letterSpacing" min="-5" max="20" value="0">
+                    </div>
+                    <div class="control-group">
+                        <label for="wordSpacing">Word Spacing: <span id="wordSpacingVal" class="value-display">0px</span></label>
+                        <input type="range" id="wordSpacing" min="-10" max="30" value="0">
+                    </div>
+                </div>
+                <div class="interactive-demo">
+                    <p id="spacingDemo" style="padding: 20px; background: white; border-radius: 8px; font-size: 18px;">
+                        This is a sample text to demonstrate letter spacing and word spacing effects.
+                    </p>
+                </div>
+                <div class="code-display">
+                    <pre id="spacingCode">.text {
+    letter-spacing: 0px;
+    word-spacing: 0px;
+}</pre>
+                </div>
+            </section>
+
+            <section class="demo-section">
+                <h2>🎯 示例4：文本阴影</h2>
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="textShadowX">X偏移: <span id="textShadowXVal" class="value-display">2px</span></label>
+                        <input type="range" id="textShadowX" min="-10" max="10" value="2">
+                    </div>
+                    <div class="control-group">
+                        <label for="textShadowY">Y偏移: <span id="textShadowYVal" class="value-display">2px</span></label>
+                        <input type="range" id="textShadowY" min="-10" max="10" value="2">
+                    </div>
+                    <div class="control-group">
+                        <label for="textShadowBlur">模糊: <span id="textShadowBlurVal" class="value-display">4px</span></label>
+                        <input type="range" id="textShadowBlur" min="0" max="20" value="4">
+                    </div>
+                    <div class="control-group">
+                        <label for="textShadowColor">阴影颜色:</label>
+                        <input type="color" id="textShadowColor" value="#000000">
+                    </div>
+                </div>
+                <div class="interactive-demo" style="background: white; padding: 40px;">
+                    <h1 id="shadowTextDemo" style="font-size: 48px; text-align: center; text-shadow: 2px 2px 4px #000;">
+                        文本阴影效果
+                    </h1>
+                </div>
+                <div class="code-display">
+                    <pre id="textShadowCode">.text {
+    text-shadow: 2px 2px 4px #000;
+}</pre>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // 示例1：字体属性
+        const fontFamily = document.getElementById('fontFamily');
+        const fontSize = document.getElementById('fontSize');
+        const fontWeight = document.getElementById('fontWeight');
+        const fontStyle = document.getElementById('fontStyle');
+        const lineHeight = document.getElementById('lineHeight');
+        const fontDemo = document.getElementById('fontDemo');
+        const fontCode = document.getElementById('fontCode');
+        const fontSizeVal = document.getElementById('fontSizeVal');
+        const lineHeightVal = document.getElementById('lineHeightVal');
+
+        function updateFont() {
+            const family = fontFamily.value;
+            const size = fontSize.value + 'px';
+            const weight = fontWeight.value;
+            const style = fontStyle.value;
+            const lh = lineHeight.value;
+            
+            fontDemo.style.fontFamily = family;
+            fontDemo.style.fontSize = size;
+            fontDemo.style.fontWeight = weight;
+            fontDemo.style.fontStyle = style;
+            fontDemo.style.lineHeight = lh;
+            
+            fontSizeVal.textContent = size;
+            lineHeightVal.textContent = lh;
+            
+            fontCode.textContent = `.text {\n    font-family: ${family};\n    font-size: ${size};\n    font-weight: ${weight};\n    font-style: ${style};\n    line-height: ${lh};\n}`;
+        }
+
+        fontFamily.addEventListener('change', updateFont);
+        fontSize.addEventListener('input', updateFont);
+        fontWeight.addEventListener('change', updateFont);
+        fontStyle.addEventListener('change', updateFont);
+        lineHeight.addEventListener('input', updateFont);
+
+        // 示例2：文本对齐与装饰
+        const textAlign = document.getElementById('textAlign');
+        const textDecoration = document.getElementById('textDecoration');
+        const textTransform = document.getElementById('textTransform');
+        const textDemo = document.getElementById('textDemo');
+        const textCode = document.getElementById('textCode');
+
+        function updateText() {
+            const align = textAlign.value;
+            const decoration = textDecoration.value;
+            const transform = textTransform.value;
+            
+            textDemo.style.textAlign = align;
+            textDemo.style.textDecoration = decoration;
+            textDemo.style.textTransform = transform;
+            
+            textCode.textContent = `.text {\n    text-align: ${align};\n    text-decoration: ${decoration};\n    text-transform: ${transform};\n}`;
+        }
+
+        textAlign.addEventListener('change', updateText);
+        textDecoration.addEventListener('change', updateText);
+        textTransform.addEventListener('change', updateText);
+
+        // 示例3：字间距与词间距
+        const letterSpacing = document.getElementById('letterSpacing');
+        const wordSpacing = document.getElementById('wordSpacing');
+        const spacingDemo = document.getElementById('spacingDemo');
+        const spacingCode = document.getElementById('spacingCode');
+        const letterSpacingVal = document.getElementById('letterSpacingVal');
+        const wordSpacingVal = document.getElementById('wordSpacingVal');
+
+        function updateSpacing() {
+            const ls = letterSpacing.value + 'px';
+            const ws = wordSpacing.value + 'px';
+            
+            spacingDemo.style.letterSpacing = ls;
+            spacingDemo.style.wordSpacing = ws;
+            
+            letterSpacingVal.textContent = ls;
+            wordSpacingVal.textContent = ws;
+            
+            spacingCode.textContent = `.text {\n    letter-spacing: ${ls};\n    word-spacing: ${ws};\n}`;
+        }
+
+        letterSpacing.addEventListener('input', updateSpacing);
+        wordSpacing.addEventListener('input', updateSpacing);
+
+        // 示例4：文本阴影
+        const textShadowX = document.getElementById('textShadowX');
+        const textShadowY = document.getElementById('textShadowY');
+        const textShadowBlur = document.getElementById('textShadowBlur');
+        const textShadowColor = document.getElementById('textShadowColor');
+        const shadowTextDemo = document.getElementById('shadowTextDemo');
+        const textShadowCode = document.getElementById('textShadowCode');
+        const textShadowXVal = document.getElementById('textShadowXVal');
+        const textShadowYVal = document.getElementById('textShadowYVal');
+        const textShadowBlurVal = document.getElementById('textShadowBlurVal');
+
+        function updateTextShadow() {
+            const x = textShadowX.value + 'px';
+            const y = textShadowY.value + 'px';
+            const blur = textShadowBlur.value + 'px';
+            const color = textShadowColor.value;
+            
+            shadowTextDemo.style.textShadow = `${x} ${y} ${blur} ${color}`;
+            
+            textShadowXVal.textContent = x;
+            textShadowYVal.textContent = y;
+            textShadowBlurVal.textContent = blur;
+            
+            textShadowCode.textContent = `.text {\n    text-shadow: ${x} ${y} ${blur} ${color};\n}`;
+        }
+
+        textShadowX.addEventListener('input', updateTextShadow);
+        textShadowY.addEventListener('input', updateTextShadow);
+        textShadowBlur.addEventListener('input', updateTextShadow);
+        textShadowColor.addEventListener('input', updateTextShadow);
+    </script>
+</body>
+</html>
